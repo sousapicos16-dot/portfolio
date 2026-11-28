@@ -1,0 +1,40 @@
+# Lab 3: Investigação de Incidente Linux
+
+## Resumo executivo
+(4 a 5 frases para um diretor não técnico: o que aconteceu, o que está em risco, o que recomenda)
+
+## Provas
+
+### Tarefa 2, pergunta 1
+Comando: grep -i "time server" /var/log/syslog
+Resultado:
+```
+2025-08-13T13:42:17.819639+00:00 thm-vm systemd-timesyncd[275]: Contacted time server 185.125.190.58:123 (ntp.ubuntu.com).
+2025-09-09T13:45:41.665964+00:00 thm-vm systemd-timesyncd[266]: Contacted time server 185.125.190.58:123 (ntp.ubuntu.com).
+```
+Leitura: O serviço systemd-timesyncd contactou, em várias datas, o servidor NTP ntp.ubuntu.com para acertar o relógio da máquina. É tráfego normal e não é suspeito.
+Livro: /var/log/syslog   Hora: 2025-08-13 13:42:17 (primeira ocorrência)
+
+### Tarefa 2, pergunta 2
+Comando: grep -i "yama" /var/log/syslog
+Resultado:
+```
+2025-08-13T13:41:48.176653+00:00 thm-vm kernel: Yama: becoming mindful.
+2026-11-28T11:13:47.723321+00:00 thm-vm kernel: Yama: becoming mindful.
+```
+Leitura: Ao arrancar, o kernel registou que o módulo de segurança Yama foi iniciado. A mesma mensagem repete-se em todos os arranques da máquina, por isso é comportamento normal e não é suspeito. O Yama restringe, por exemplo, o uso do ptrace entre processos.
+Livro: /var/log/syslog   Hora: 2025-08-13 13:41:48 (primeira ocorrência)
+
+## Mapa da máquina
+
+## Tabela de IoCs
+| Tipo | Valor | Onde foi encontrado | Porque é suspeito |
+|------|-------|---------------------|-------------------|
+
+## Linha temporal
+| Data/hora | Evento | Livro de origem |
+|-----------|--------|-----------------|
+
+## Plano de resposta
+
+## Reflexão
