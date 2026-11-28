@@ -25,6 +25,34 @@ Resultado:
 Leitura: Ao arrancar, o kernel registou que o módulo de segurança Yama foi iniciado. A mesma mensagem repete-se em todos os arranques da máquina, por isso é comportamento normal e não é suspeito. O Yama restringe, por exemplo, o uso do ptrace entre processos.
 Livro: /var/log/syslog   Hora: 2025-08-13 13:41:48 (primeira ocorrência)
 
+
+
+### Tarefa 3, pergunta 1
+Comando: grep "10.14.94.82" /var/log/auth.log | grep -iE "invalid user|failed password"
+Resultado:
+```
+2025-08-13T15:56:18.903048+00:00 thm-vm sshd[1176]: Failed password for root from 10.14.94.82 port 57696 ssh2
+2025-08-13T15:56:27.989388+00:00 thm-vm sshd[1192]: Invalid user admin from 10.14.94.82 port 57697
+2025-08-13T15:56:31.754409+00:00 thm-vm sshd[1192]: Failed password for invalid user admin from 10.14.94.82 port 57697 ssh2
+2025-08-13T15:56:43.069229+00:00 thm-vm sshd[1194]: Invalid user support from 10.14.94.82 port 57698
+2025-08-13T15:56:47.119851+00:00 thm-vm sshd[1194]: Failed password for invalid user support from 10.14.94.82 port 57698 ssh2
+2025-08-13T15:57:01.783976+00:00 thm-vm sshd[1196]: Failed password for root from 10.14.94.82 port 57700 ssh2
+```
+Leitura: O IP 10.14.94.82 tentou entrar por SSH com três nomes de utilizador diferentes (root, admin e support) em menos de um minuto, abrindo uma ligação nova para cada tentativa. É um padrão de força bruta: experimentar contas comuns até uma funcionar. Nenhuma das tentativas teve sucesso.
+Livro: /var/log/auth.log   Hora: 2025-08-13 15:56:17 a 15:57:04
+
+### Tarefa 3, pergunta 2
+Comando: grep -E "useradd|adduser|usermod|new user|to group" /var/log/auth.log
+Resultado:
+```
+2025-08-13T18:04:10.580438+00:00 thm-vm useradd[1451]: new group: name=xerxes, GID=1001
+2025-08-13T18:04:10.580683+00:00 thm-vm useradd[1451]: new user: name=xerxes, UID=1001, GID=1001, home=/home/xerxes, shell=/bin/sh, from=/dev/pts/1
+2025-08-13T18:04:29.425939+00:00 thm-vm usermod[1458]: add 'xerxes' to group 'sudo'
+2025-08-13T18:04:29.426146+00:00 thm-vm usermod[1458]: add 'xerxes' to shadow group 'sudo'
+```
+Leitura: Foi criada uma conta nova chamada xerxes e, 19 segundos depois, foi adicionada ao grupo sudo, o que lhe dá poderes de administrador. É um comportamento típico de quem quer deixar uma porta de acesso permanente (persistência). Aconteceu cerca de 15 minutos depois do último login com sucesso de 10.14.97.15 (17:49:04).
+Livro: /var/log/auth.log   Hora: 2025-08-13 18:04:10 (criação) e 18:04:29 (grupo sudo)
+
 ## Mapa da máquina
 
 ## Tabela de IoCs
