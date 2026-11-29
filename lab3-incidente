@@ -109,7 +109,6 @@ Leitura: A máquina tem apenas uma porta de serviço aberta para a rede, a 22/TC
 Livro: saída do comando ss (estado atual da máquina, 2026-11-29)
 
 
-
 ## Tabela de IoCs
 | Tipo | Valor | Onde foi encontrado | Porque é suspeito |
 |------|-------|---------------------|-------------------|
