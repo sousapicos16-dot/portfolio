@@ -108,7 +108,6 @@ udp  UNCONN  *:59585            (sem processo visível)
 Leitura: A máquina tem apenas uma porta de serviço aberta para a rede, a 22/TCP (SSH), servida pelo sshd. As portas 53 estão só em localhost (DNS interno) e a 68/UDP é o cliente DHCP. A porta atacada foi a 22: os registos do sshd mostram que o IP 10.14.94.82 tentou entrar por ela com root, admin e support. A porta UDP 59585 não tem processo visível e deve ser verificada com `sudo ss -ulnp | grep 59585`.
 Livro: saída do comando ss (estado atual da máquina, 2026-11-29)
 
-
 ## Tabela de IoCs
 | Tipo | Valor | Onde foi encontrado | Porque é suspeito |
 |------|-------|---------------------|-------------------|
