@@ -123,6 +123,14 @@ Livro: saída do comando ss (estado atual da máquina, 2026-11-29)
 ## Linha temporal
 | Data/hora | Evento | Livro de origem |
 |-----------|--------|-----------------|
+| 2025-08-12 16:41:24 | Instalação do unzip 6.0-28ubuntu4.1 | /var/log/dpkg.log |
+| 2025-08-13 13:38:41 a 13:59:39 | 3 logins com sucesso (publickey) de 10.14.97.15 | /var/log/auth.log |
+| 2025-08-13 15:56:17 a 15:57:04 | Força bruta SSH de 10.14.94.82 (root, admin, support), sem sucesso | /var/log/auth.log |
+| 2025-08-13 17:49:04 | Login com sucesso (publickey) de 10.14.97.15 | /var/log/auth.log |
+| 2025-08-13 18:04:10 | Criação da conta xerxes | /var/log/auth.log |
+| 2025-08-13 18:04:29 | xerxes adicionado ao grupo sudo | /var/log/auth.log |
+| 2025-08-28 14:02:10 | Login com sucesso (publickey) de 10.14.105.255 | /var/log/auth.log |
+| sem data | Edição do sshd_config, instalação do auditd, rm * (provavelmente em /etc/logrotate.d) | /root/.bash_history |
 
 ## Plano de resposta
 
