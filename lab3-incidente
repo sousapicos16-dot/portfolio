@@ -134,4 +134,15 @@ Livro: saída do comando ss (estado atual da máquina, 2026-11-29)
 
 ## Plano de resposta
 
+| IoC | Conter / corrigir | Comando | Sessão |
+|-----|-------------------|---------|--------|
+| IP 10.14.94.82 | Bloquear o IP | `sudo ufw deny from 10.14.94.82` | Firewall (ufw) |
+| Força bruta por SSH | Só chaves, sem login de root | `PasswordAuthentication no` e `PermitRootLogin no` em /etc/ssh/sshd_config, depois `sudo systemctl restart ssh` | SSH |
+| Conta xerxes | Bloquear, retirar do sudo e remover | `sudo usermod -L xerxes`, `sudo deluser xerxes sudo`, `sudo deluser --remove-home xerxes` | Contas e grupos |
+| rm * / logs | Verificar a rotação de logs e enviar logs para fora da máquina | `ls -l /etc/logrotate.d`, `sudo apt install --reinstall logrotate` | Auditoria |
+| Alterações ao SSH | Rever a configuração | `sudo sshd -T` | SSH |
+| Auditoria | Rever as regras e vigiar alterações | `sudo auditctl -l` e `sudo ausearch -k <chave>` | Auditoria |
+
+Nota: antes de remover a conta xerxes, confirmar com `getent passwd xerxes` se ainda existe.
+
 ## Reflexão
