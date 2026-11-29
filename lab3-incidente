@@ -145,3 +145,9 @@ Livro: saída do comando ss (estado atual da máquina, 2026-11-29)
 Nota: antes de remover a conta xerxes, confirmar com `getent passwd xerxes` se ainda existe.
 
 ## Reflexão
+
+**1. Se o auth.log fosse apagado**
+Mesmo com a eliminação do auth.log, seria possível reconstruir os acontecimentos através de outros registos, como syslog, journalctl, wtmp, btmp, dpkg.log e .bash_history. O auditd também poderia fornecer informações sobre comandos e acessos a ficheiros. Para evitar a perda de evidências, seria importante centralizar os logs num servidor externo, restringir permissões e manter cópias de segurança.
+
+**2. Medida que teria impedido o ataque mais cedo**
+A principal medida seria configurar o SSH para aceitar apenas chaves de autenticação, desativando o acesso por palavra-passe e o login direto de root. Assim, as tentativas de força bruta não teriam sucesso através de palavras-passe. Como proteção adicional, a firewall UFW e o Fail2ban ajudariam a limitar e bloquear acessos suspeitos, enquanto o auditd permitiria detetar alterações e atividades suspeitas mais rapidamente.
