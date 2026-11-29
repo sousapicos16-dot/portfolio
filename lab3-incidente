@@ -147,6 +147,8 @@ Nota: antes de remover a conta xerxes, confirmar com `getent passwd xerxes` se a
 
 **1. Se o auth.log fosse apagado**
 Mesmo com a eliminação do auth.log, seria possível reconstruir os acontecimentos através de outros registos, como syslog, journalctl, wtmp, btmp, dpkg.log e .bash_history. O auditd também poderia fornecer informações sobre comandos e acessos a ficheiros. Para evitar a perda de evidências, seria importante centralizar os logs num servidor externo, restringir permissões e manter cópias de segurança.
+No nosso caso, o .bash_history do root mostrou a edição do sshd_config, a instalação do auditd e um rm *, e o dpkg.log mostrou a instalação do unzip.
 
 **2. Medida que teria impedido o ataque mais cedo**
 A principal medida seria configurar o SSH para aceitar apenas chaves de autenticação, desativando o acesso por palavra-passe e o login direto de root. Assim, as tentativas de força bruta não teriam sucesso através de palavras-passe. Como proteção adicional, a firewall UFW e o Fail2ban ajudariam a limitar e bloquear acessos suspeitos, enquanto o auditd permitiria detetar alterações e atividades suspeitas mais rapidamente.
+A criação da conta xerxes e a sua entrada no grupo sudo aconteceram com 19 segundos de diferença; o auditd teria permitido detetar isto quase em tempo real.
