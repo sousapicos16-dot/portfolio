@@ -25,8 +25,6 @@ Resultado:
 Leitura: Ao arrancar, o kernel registou que o módulo de segurança Yama foi iniciado. A mesma mensagem repete-se em todos os arranques da máquina, por isso é comportamento normal e não é suspeito. O Yama restringe, por exemplo, o uso do ptrace entre processos.
 Livro: /var/log/syslog   Hora: 2025-08-13 13:41:48 (primeira ocorrência)
 
-
-
 ### Tarefa 3, pergunta 1
 Comando: grep "10.14.94.82" /var/log/auth.log | grep -iE "invalid user|failed password"
 Resultado:
@@ -41,6 +39,19 @@ Resultado:
 Leitura: O IP 10.14.94.82 tentou entrar por SSH com três nomes de utilizador diferentes (root, admin e support) em menos de um minuto, abrindo uma ligação nova para cada tentativa. É um padrão de força bruta: experimentar contas comuns até uma funcionar. Nenhuma das tentativas teve sucesso.
 Livro: /var/log/auth.log   Hora: 2025-08-13 15:56:17 a 15:57:04
 
+### Tarefa 3, verificação de logins com sucesso
+Comando: grep "Accepted" /var/log/auth.log | awk '{print $1, $6, $7, $8, $9, $10, $11}'
+Resultado:
+```
+2025-08-13T13:38:41 Accepted publickey for *** from 10.14.97.15
+2025-08-13T13:44:21 Accepted publickey for *** from 10.14.97.15
+2025-08-13T13:59:39 Accepted publickey for *** from 10.14.97.15
+2025-08-13T17:49:04 Accepted publickey for *** from 10.14.97.15
+2025-08-28T14:02:10 Accepted publickey for *** from 10.14.105.255
+```
+Leitura: Nenhum login com sucesso veio do IP 10.14.94.82, por isso a força bruta falhou. Os acessos com sucesso vêm de outros IPs.
+Livro: /var/log/auth.log   Hora: 2025-08-13 13:38:41 a 2025-08-28 14:02:10
+
 ### Tarefa 3, pergunta 2
 Comando: grep -E "useradd|adduser|usermod|new user|to group" /var/log/auth.log
 Resultado:
@@ -52,6 +63,38 @@ Resultado:
 ```
 Leitura: Foi criada uma conta nova chamada xerxes e, 19 segundos depois, foi adicionada ao grupo sudo, o que lhe dá poderes de administrador. É um comportamento típico de quem quer deixar uma porta de acesso permanente (persistência). Aconteceu cerca de 15 minutos depois do último login com sucesso de 10.14.97.15 (17:49:04).
 Livro: /var/log/auth.log   Hora: 2025-08-13 18:04:10 (criação) e 18:04:29 (grupo sudo)
+
+### Tarefa 4, pergunta 1
+Comando: grep -i "unzip" /var/log/dpkg.log
+Resultado:
+```
+2025-08-12 16:41:24 install unzip:amd64 <none> 6.0-28ubuntu4.1
+2025-08-12 16:41:25 configure unzip:amd64 6.0-28ubuntu4.1 <none>
+2025-08-12 16:41:25 status installed unzip:amd64 6.0-28ubuntu4.1
+```
+Leitura: O gestor de pacotes instalou o unzip na versão 6.0-28ubuntu4.1 em 12 de agosto de 2025, uma instalação nova (sem versão anterior). Aconteceu um dia antes do ataque, por isso é só contexto para a linha temporal.
+Livro: /var/log/dpkg.log   Hora: 2025-08-12 16:41:24
+
+### Tarefa 4, pergunta 2
+Comando: sudo cat /root/.bash_history
+Resultado:
+```
+nano /etc/ssh/sshd_config
+ll -h /var/log
+echo "THM{note_to_remember}" >> notes.txt
+apt install auditd
+cd /etc/audit/rules.d/
+nano audit.rules
+systemctl restart auditd
+systemctl status auditd
+cd /etc/logrotate.d
+ls
+rm *
+```
+Leitura: No histórico do root está a flag THM{note_to_remember}. O histórico mostra ainda que o root editou a configuração do SSH, instalou e configurou o auditd e, no fim, executou rm * dentro de /etc/logrotate.d, o que pode ter apagado ficheiros de rotação de logs. O histórico não tem datas, por isso não sei quando aconteceu.
+Livro: /root/.bash_history   Hora: sem hora (o histórico não regista datas)
+
+
 
 ## Mapa da máquina
 
