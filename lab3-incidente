@@ -113,6 +113,12 @@ Livro: saída do comando ss (estado atual da máquina, 2026-11-29)
 ## Tabela de IoCs
 | Tipo | Valor | Onde foi encontrado | Porque é suspeito |
 |------|-------|---------------------|-------------------|
+| IP | 10.14.94.82 | /var/log/auth.log | Tentou entrar por SSH com root, admin e support em menos de um minuto (força bruta). Nenhum login com sucesso. |
+| Conta | xerxes (UID 1001) | /var/log/auth.log | Conta criada às 18:04:10 e adicionada ao grupo sudo 19 segundos depois, sem justificação visível. |
+| Comando | rm * (provavelmente em /etc/logrotate.d) | /root/.bash_history | Pode ter apagado ficheiros de rotação de logs, o que dificulta a investigação. |
+| Comando | nano /etc/ssh/sshd_config | /root/.bash_history | Alteração à configuração do SSH, sem registo do que foi mudado. |
+| Comando | apt install auditd + nano audit.rules | /root/.bash_history | Auditoria instalada e configurada; convém verificar as regras. |
+| Comando | passwd | /home/ubuntu/.bash_history | Alteração de uma palavra-passe, sem data nem conta indicada. |
 
 ## Linha temporal
 | Data/hora | Evento | Livro de origem |
