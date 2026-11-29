@@ -1,10 +1,9 @@
 # Lab 3: Investigação de Incidente Linux
 
 ## Resumo executivo
-(4 a 5 frases para um diretor não técnico: o que aconteceu, o que está em risco, o que recomenda)
+Em 13 de agosto de 2025, um endereço externo (10.14.94.82) tentou entrar no servidor por SSH, experimentando contas comuns como root, admin e support. As tentativas falharam e os registos não mostram nenhuma entrada com sucesso desse endereço. Cerca de duas horas depois, foi criada uma conta nova, chamada xerxes, com poderes de administrador, sem justificação visível, e o histórico do administrador indica que ficheiros de configuração de registos podem ter sido apagados. O risco é haver acesso não autorizado ao servidor e perda de provas. Recomenda-se bloquear o endereço suspeito, remover a conta xerxes, passar o SSH a usar apenas chaves e enviar os registos para fora da máquina.
 
 ## Provas
-
 ### Tarefa 2, pergunta 1
 Comando: grep -i "time server" /var/log/syslog
 Resultado:
@@ -94,9 +93,22 @@ rm *
 Leitura: No histórico do root está a flag THM{note_to_remember}. O histórico mostra ainda que o root editou a configuração do SSH, instalou e configurou o auditd e, no fim, executou rm * dentro de /etc/logrotate.d, o que pode ter apagado ficheiros de rotação de logs. O histórico não tem datas, por isso não sei quando aconteceu.
 Livro: /root/.bash_history   Hora: sem hora (o histórico não regista datas)
 
-
-
 ## Mapa da máquina
+Comando: sudo ss -tulnp
+Resultado (portas e serviços):
+```
+tcp  LISTEN  *:22               sshd (pid 1098)
+tcp  LISTEN  127.0.0.53:53      systemd-resolved
+tcp  LISTEN  127.0.0.54:53      systemd-resolved
+udp  UNCONN  127.0.0.53:53      systemd-resolved
+udp  UNCONN  127.0.0.54:53      systemd-resolved
+udp  UNCONN  10.130.174.179:68  systemd-network (DHCP)
+udp  UNCONN  *:59585            (sem processo visível)
+```
+Leitura: A máquina tem apenas uma porta de serviço aberta para a rede, a 22/TCP (SSH), servida pelo sshd. As portas 53 estão só em localhost (DNS interno) e a 68/UDP é o cliente DHCP. A porta atacada foi a 22: os registos do sshd mostram que o IP 10.14.94.82 tentou entrar por ela com root, admin e support. A porta UDP 59585 não tem processo visível e deve ser verificada com `sudo ss -ulnp | grep 59585`.
+Livro: saída do comando ss (estado atual da máquina, 2026-11-29)
+
+
 
 ## Tabela de IoCs
 | Tipo | Valor | Onde foi encontrado | Porque é suspeito |
